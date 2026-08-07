@@ -1,41 +1,140 @@
 <?php
-session_start();
+include("header.php");
+include("../includes/config.php");
 
-if(!isset($_SESSION['user_id'])){
-    header("Location: login.php");
-    exit();
+// Total Foods
+$foods = mysqli_fetch_assoc(mysqli_query($conn,"
+SELECT COUNT(*) AS total FROM foods
+"));
+
+// Total Categories
+$categories = mysqli_fetch_assoc(mysqli_query($conn,"
+SELECT COUNT(*) AS total FROM categories
+"));
+
+// Total Orders
+$orders = mysqli_fetch_assoc(mysqli_query($conn,"
+SELECT COUNT(*) AS total FROM orders
+"));
+
+// Total Customers
+$customers = mysqli_fetch_assoc(mysqli_query($conn,"
+SELECT COUNT(*) AS total FROM users
+WHERE role='customer'
+"));
+
+// Total Revenue
+$revenue = mysqli_fetch_assoc(mysqli_query($conn,"
+SELECT SUM(total) AS total_revenue
+FROM orders
+WHERE order_status='Delivered'
+"));
+
+$totalRevenue = $revenue['total_revenue'];
+
+if($totalRevenue == NULL){
+    $totalRevenue = 0;
 }
 ?>
 
-<!DOCTYPE html>
-<html>
-<head>
+<h2 class="mb-4">
+Welcome, <?php echo $_SESSION['admin']; ?> 👋
+</h2>
 
-<title>Dashboard</title>
+<div class="row">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<div class="col-md-4 mb-4">
 
-</head>
+<div class="card text-white bg-primary shadow">
 
-<body class="bg-light">
+<div class="card-body text-center">
 
-<div class="container mt-5">
+<h5>Total Foods</h5>
 
-<div class="card p-5 shadow">
-
-<h2>Welcome,
-<?php echo $_SESSION['user_name']; ?>
-👋</h2>
-
-<p>You have successfully logged in to <b>Flame & Fork</b>.</p>
-
-<a href="logout.php" class="btn btn-danger">
-Logout
-</a>
+<h2>
+<?php echo $foods['total']; ?>
+</h2>
 
 </div>
 
 </div>
 
-</body>
-</html>
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="card text-white bg-success shadow">
+
+<div class="card-body text-center">
+
+<h5>Total Categories</h5>
+
+<h2>
+<?php echo $categories['total']; ?>
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-4 mb-4">
+
+<div class="card text-white bg-warning shadow">
+
+<div class="card-body text-center">
+
+<h5>Total Orders</h5>
+
+<h2>
+<?php echo $orders['total']; ?>
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<div class="card text-white bg-info shadow">
+
+<div class="card-body text-center">
+
+<h5>Total Customers</h5>
+
+<h2>
+<?php echo $customers['total']; ?>
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<div class="card text-white bg-danger shadow">
+
+<div class="card-body text-center">
+
+<h5>Total Revenue</h5>
+
+<h2>
+$<?php echo number_format($totalRevenue,2); ?>
+</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<?php
+include("footer.php");
+?>
