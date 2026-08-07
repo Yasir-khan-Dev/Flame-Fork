@@ -1,0 +1,334 @@
+/* ===========================
+   Flame & Fork Restaurant
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8f9fa;
+    color:#333;
+}
+
+
+/* Navbar */
+
+.navbar{
+    background:#111 !important;
+    padding:15px 0;
+}
+
+.navbar-brand{
+    color:#ff9800 !important;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.nav-link{
+    color:white !important;
+    margin-left:20px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#ff9800 !important;
+}
+
+
+/* Hero */
+
+.hero{
+
+height:90vh;
+
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600");
+
+background-size:cover;
+
+background-position:center;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+color:white;
+
+}
+
+
+.hero h1{
+
+font-size:65px;
+
+font-weight:bold;
+
+margin-bottom:20px;
+
+}
+
+
+.hero p{
+
+font-size:22px;
+
+margin-bottom:30px;
+
+}
+
+
+/* Buttons */
+
+.btn-warning{
+
+background:#ff9800;
+
+border:none;
+
+font-weight:bold;
+
+padding:12px 30px;
+
+}
+
+
+.btn-warning:hover{
+
+background:#ff6f00;
+
+}
+
+
+
+/* Category Cards */
+
+.category-card{
+    border:none;
+    border-radius:15px;
+    overflow:hidden;
+    background:white;
+    transition:.3s;
+}
+
+.category-card img{
+    height:140px;
+    width:100%;
+    object-fit:cover;
+}
+
+.category-card .card-body{
+    padding:10px;
+}
+
+.category-card h4{
+    font-size:18px;
+    margin:10px 0;
+}
+
+.category-card:hover{
+    transform:translateY(-5px);
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+
+/* Food Cards */
+
+.food-card{
+
+border:none;
+
+border-radius:15px;
+
+overflow:hidden;
+
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+
+transition:.4s;
+
+}
+
+
+.food-card:hover{
+
+transform:translateY(-10px);
+
+}
+
+
+.food-card img{
+
+height:250px;
+
+width:100%;
+
+object-fit:cover;
+
+transition:.4s;
+
+}
+
+
+.food-card:hover img{
+
+transform:scale(1.05);
+
+}
+
+
+
+/* General Cards */
+
+.card{
+
+border:none;
+
+border-radius:15px;
+
+overflow:hidden;
+
+transition:.4s;
+
+}
+
+
+.card-body{
+
+text-align:center;
+
+}
+
+
+
+/* About Section */
+
+.about-section{
+
+background:white;
+
+}
+
+
+.about-box{
+
+border-radius:20px;
+
+background:#fff;
+
+}
+
+
+
+/* Contact */
+
+.contact-section{
+
+background:#ff9800;
+
+color:#111;
+
+}
+
+
+
+/* Icons */
+
+.fa-3x{
+
+color:#ff9800;
+
+margin-bottom:15px;
+
+}
+
+
+
+/* Footer */
+
+footer{
+
+background:#111 !important;
+
+color:white;
+
+text-align:center;
+
+padding:25px;
+
+margin-top:60px;
+
+}
+
+
+footer a{
+
+color:white;
+
+font-size:22px;
+
+text-decoration:none;
+
+}
+
+
+footer a:hover{
+
+color:#ff9800;
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:768px){
+
+
+.hero h1{
+
+font-size:40px;
+
+}
+
+
+.hero p{
+
+font-size:18px;
+
+}
+
+
+.navbar-brand{
+
+font-size:24px;
+
+}
+
+
+.nav-link{
+
+margin-left:0;
+
+}
+
+
+}
+.popular-title{
+    margin-top:100px !important;
+}
